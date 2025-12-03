@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            margin: 20px; 
+            background: #f0f0f0; 
+        }
+        h1, h2 { 
+            color: #333; 
+        }
+        .container { 
+            display: flex; 
+            gap: 30px; 
+            flex-wrap: wrap; 
+        }
+        .preview, .controls { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+        .preview { 
+            flex: 1; 
+            min-width: 300px; 
+        }
+        .controls { 
+            flex: 2; 
+            min-width: 300px; 
+        }
+        #block { 
+            width: 200px; 
+            height: 200px; 
+            background: #00ffff; 
+            margin: 20px auto; 
+            border: 2px solid #ccc; 
+            border-radius: 10px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        .control { 
+            margin: 10px 0; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+        }
+        label { 
+            width: 150px; 
+        }
+        input[type="range"] { 
+            flex: 1; 
+        }
+        .value { 
+            width: 50px; 
+            text-align: right; 
+            font-weight: bold; 
+        }
+        #cssCode { 
+            background: #2c3e50; 
+            color: white; 
+            padding: 15px; 
+            margin-top: 20px; 
+            border-radius: 5px; 
+            font-family: monospace; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Стилі для блоків</h1>
+    <div class="container">
+        <div class="preview">
+            <h2>Перегляд</h2>
+            <div id="block">Text</div>
+            <h3>CSS код:</h3>
+            <div id="cssCode"></div>
+        </div>
+        <div class="controls">
+            <h2>Налаштування</h2>
+            
+            <div class="control">
+                <label>Висота:</label><input type="range" id="h" min="50" max="800" value="200">
+                <span class="value" id="hVal">200px</span>
+            </div>
+            <div class="control">
+                <label>Ширина:</label><input type="range" id="w" min="50" max="800" value="200">
+                <span class="value" id="wVal">200px</span>
+            </div>
+            <div class="control">
+                <label>Колір фону:</label><input type="color" id="bg" value="#00ffff">
+                <span class="value" id="bgVal">#00ffff</span>
+            </div>
+            <div class="control">
+                <label>Розмір рамки:</label><input type="range" id="bw" min="0" max="50" value="2">
+                <span class="value" id="bwVal">2px</span>
+            </div>
+            <div class="control">
+                <label>Колір рамки:</label><input type="color" id="bc" value="#00ffff">
+                <span class="value" id="bcVal">#00ffff</span>
+            </div>
+            <div class="control">
+                <label>Стиль рамки:</label>
+                <select id="bs">
+                    <option value="solid">Solid</option>
+                    <option value="groove" selected>Groove</option>
+                    <option value="dashed">Dashed</option>
+                    <option value="dotted">Dotted</option>
+                    <option value="double">Double</option>
+                    <option value="ridge">Ridge</option>
+                </select>
+            </div>
+            <div class="control">
+                <label>Закруглення:</label><input type="range" id="br" min="0" max="100" value="2">
+                <span class="value" id="brVal">2%</span>
+            </div>
+            <div class="control">
+                <label>Тінь X:</label><input type="range" id="sx" min="0" max="50" value="10">
+                <span class="value" id="sxVal">10px</span>
+            </div>
+            <div class="control">
+                <label>Тінь Y:</label><input type="range" id="sy" min="0" max="50" value="10">
+                <span class="value" id="syVal">10px</span>
+            </div>
+            <div class="control">
+                <label>Розмиття:</label><input type="range" id="sb" min="0" max="50" value="10">
+                <span class="value" id="sbVal">10px</span>
+            </div>
+            <div class="control">
+                <label>Колір тіні:</label><input type="color" id="sc" value="#5c5c5c">
+                <span class="value" id="scVal">#5c5c5c</span>
+            </div>
+        </div>
+    </div>
+    <script src="genDiv.js"></script>
+</body>
+</html>
